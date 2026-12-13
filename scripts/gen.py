@@ -19,7 +19,7 @@ def page(file,key,title,search,body,pre=""):
 <body data-page="{key}">
 <header class="top"><a class="brand" href="{pre}index.html">「政」在轉型中</a><nav aria-label="主選單">{nav}</nav></header>
 {body}
-<footer><span>「政」在轉型中．政大校園及在地白色恐怖推廣計劃．國立政治大學台灣史研究所</span><span>內容為工作初稿，持續核對中．<a href="{pre}admin/">後台</a></span></footer>
+<footer><span>「政」在轉型中．政大校園及在地白色恐怖推廣計劃．國立政治大學台灣史研究所</span><span>內容為工作初稿，持續核對中</span></footer>
 <script src="{pre}assets/app.js"></script>
 </body>
 </html>
@@ -71,19 +71,5 @@ page("resources.html","resources","相關資料｜「政」在轉型中",S,'''<h
 <section class="esec"><h3>More<small>待補充</small></h3><div class="mgrid" id="more"></div></section>
 </main>''')
 
-page("admin/index.html","admin","後台｜「政」在轉型中","這是「政」在轉型中網站的後台說明頁，說明如何用線上編輯器修改前輩辭條、活動與計畫文字，以及如何查看網站瀏覽次數與修改紀錄。",'''<header class="pagehead"><h1 class="en">Admin</h1><span class="zh">後台</span></header>
-<main class="wrap"><div class="body">
-<p class="lead">網站的文字都存在三個資料檔裡。用下面的線上編輯器修改、按儲存，約一分鐘後網站就會更新。</p>
-<section class="esec" style="margin-top:0"><h3>Edit<small>修改內容</small></h3>
-<ol class="stops">
-<li><div><b>打開編輯器</b><p>到 Pages CMS，用 GitHub 帳號登入。第一次使用時，依畫面把 Pages CMS 的 GitHub App 安裝到 nccu-transitional-justice 這個專案。</p><a class="btn acc" href="https://app.pagescms.org/" target="_blank" rel="noopener">開啟 Pages CMS <span class="arw">↗</span></a></div></li>
-<li><div><b>選要改的內容</b><p>左側會出現「前輩資訊」「關於計劃與活動」「網站文字」三項。前輩資訊裡每位前輩是一筆，可以新增、刪除、調整順序。</p></div></li>
-<li><div><b>儲存</b><p>按 Save 會直接更新公開網站，等一分鐘後重新整理即可看到。改錯了可以在 GitHub 的修改紀錄裡找回舊版本。</p></div></li>
-</ol></section>
-<section class="esec"><h3>Track<small>追蹤使用</small></h3>
-<p><a class="btn" href="https://github.com/laiUneamelibre/nccu-transitional-justice/graphs/traffic" target="_blank" rel="noopener">瀏覽次數與來源（近 14 天） <span class="arw">↗</span></a></p>
-<p><a class="btn" href="https://github.com/laiUneamelibre/nccu-transitional-justice/commits/main" target="_blank" rel="noopener">每一次修改的紀錄 <span class="arw">↗</span></a></p>
-<p class="note">這兩頁只有專案擁有者登入 GitHub 後看得到。</p>
-</section>
-</div></main>''',pre="../")
+
 print("ok")
