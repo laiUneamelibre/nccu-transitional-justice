@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,700;62.5,900&family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#e4e0da,#141312);--paper:light-dark(#f2efea,#1d1b1a);--ink:light-dark(#151413,#ece8e2);
---mute:light-dark(#5f5b56,#a8a29b);--line:light-dark(#151413,#ece8e2);--red:light-dark(#243f8f,#7d9be0);
---bar:#151413;--barink:#9a958f;--hi:light-dark(#243f8f,#5b7fd1)}
+--bg:light-dark(#e6e6e7,#131315);--paper:light-dark(#f7f7f7,#1b1b1d);--ink:light-dark(#141416,#e9e9eb);
+--mute:light-dark(#5c5c5e,#a3a3a5);--line:light-dark(#141416,#e9e9eb);--red:light-dark(#3c3c3e,#c9cacc);
+--bar:#141416;--barink:#969698;--hi:light-dark(#3c3c3e,#a7a9ac)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -32,9 +32,9 @@ p{margin:0 0 1em}
 .scroll{overflow-x:auto}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--bar);color:#e4e0da;display:flex;gap:4px 20px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bar);color:#e1e1e3;display:flex;gap:4px 20px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
 nav b{font-family:"Noto Serif TC",serif;font-size:18px;margin-right:8px}
-nav a{text-decoration:none;font-size:15px;padding:6px 0;color:#c9c4bd}
+nav a{text-decoration:none;font-size:15px;padding:6px 0;color:#c5c5c7}
 nav a:hover{color:#fff}
 
 /* hero */
@@ -54,13 +54,13 @@ nav a:hover{color:#fff}
 .figs span{font-size:15px;color:var(--mute)}
 
 /* bars */
-.black{background:var(--bar);color:#e4e0da}
+.black{background:var(--bar);color:#e1e1e3}
 .black h2{color:var(--barink)}
-.black a{color:#e4e0da}
-.black .mute{color:#a8a29b}
-.span{display:flex;height:64px;margin:28px 0 8px;border:2px solid #e4e0da}
+.black a{color:#e1e1e3}
+.black .mute{color:#a3a3a5}
+.span{display:flex;height:64px;margin:28px 0 8px;border:2px solid #e1e1e3}
 .span div{display:flex;align-items:end;padding:6px 8px;font-size:14px;line-height:1.2;overflow:hidden}
-.span .s1{background:#6d6862}.span .s2{background:#3a3734}.span .s3{background:#243f8f;color:#fff}
+.span .s1{background:#69696b}.span .s2{background:#38383a}.span .s3{background:#3c3c3e;color:#fff}
 .legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* timeline */
@@ -112,7 +112,7 @@ th{font-weight:700}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:26px}
 .grid3 .num{font-size:72px;color:var(--red);display:block}
 .qs{counter-reset:q;list-style:none;padding:0;margin:20px 0 0}
-.qs li{padding:12px 0;border-top:1px solid #6d6862;font-size:18px}
+.qs li{padding:12px 0;border-top:1px solid #69696b;font-size:18px}
 
 /* entry */
 .entry{background:var(--paper);padding:clamp(22px,4vw,56px);margin-top:26px}
@@ -122,7 +122,7 @@ th{font-weight:700}
 .fn{font-size:14.5px;color:var(--mute);margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
 .fn ol{padding-left:1.6em;margin:0}
 .fn li{margin-bottom:6px}
-.fn li:target{color:var(--ink);background:light-dark(#d9e0f0,#1c2540)}
+.fn li:target{color:var(--ink);background:light-dark(#e4e5e7,#2a2a2c)}
 .refs{columns:2 22em;column-gap:40px;padding-left:1.1em;margin:20px 0 0}
 .refs li{break-inside:avoid;margin-bottom:10px}
 .note{font-size:14px;color:var(--mute)}
@@ -178,33 +178,33 @@ footer{font-size:14px}
  <div class="art" aria-hidden="true">
   <svg viewBox="0 0 420 380">
    <defs>
-    <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#d9d3ca"/><stop offset="1" stop-color="#f4f0ea"/></linearGradient>
+    <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#d4d4d6"/><stop offset="1" stop-color="#f1f1f3"/></linearGradient>
    </defs>
-   <ellipse cx="200" cy="352" rx="170" ry="14" fill="#151413" opacity=".18"/>
+   <ellipse cx="200" cy="352" rx="170" ry="14" fill="#141416" opacity=".18"/>
    <!-- book -->
    <g transform="rotate(-8 200 220)">
-    <rect x="96" y="70" width="210" height="280" fill="#151413"/>
+    <rect x="96" y="70" width="210" height="280" fill="#141416"/>
     <rect x="102" y="76" width="198" height="268" fill="url(#pg)"/>
-    <rect x="96" y="70" width="22" height="280" fill="#2b2826"/>
-    <rect x="300" y="76" width="10" height="268" fill="#bdb6ab"/>
-    <path d="M300 80h10M300 92h10M300 104h10M300 116h10M300 128h10M300 140h10M300 152h10M300 164h10M300 176h10M300 188h10M300 200h10M300 212h10M300 224h10M300 236h10M300 248h10M300 260h10M300 272h10M300 284h10M300 296h10M300 308h10M300 320h10M300 332h10" stroke="#a49c90" stroke-width="1"/>
-    <text x="214" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="62" fill="#151413">阿Q</text>
-    <text x="214" y="236" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="46" fill="#151413">正傳</text>
-    <rect x="150" y="262" width="128" height="3" fill="#151413"/>
-    <text x="214" y="294" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="500" font-size="20" fill="#5f5b56">魯迅</text>
-    <path d="M250 70v118l14-12 14 12V70z" fill="#243f8f"/>
+    <rect x="96" y="70" width="22" height="280" fill="#29292b"/>
+    <rect x="300" y="76" width="10" height="268" fill="#b7b7b9"/>
+    <path d="M300 80h10M300 92h10M300 104h10M300 116h10M300 128h10M300 140h10M300 152h10M300 164h10M300 176h10M300 188h10M300 200h10M300 212h10M300 224h10M300 236h10M300 248h10M300 260h10M300 272h10M300 284h10M300 296h10M300 308h10M300 320h10M300 332h10" stroke="#9d9d9f" stroke-width="1"/>
+    <text x="214" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="62" fill="#141416">阿Q</text>
+    <text x="214" y="236" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="46" fill="#141416">正傳</text>
+    <rect x="150" y="262" width="128" height="3" fill="#141416"/>
+    <text x="214" y="294" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="500" font-size="20" fill="#5c5c5e">魯迅</text>
+    <path d="M250 70v118l14-12 14 12V70z" fill="#3c3c3e"/>
    </g>
    <!-- bubble -->
    <g>
-    <rect x="160" y="8" width="252" height="66" rx="30" fill="#243f8f"/>
-    <path d="M206 72l-26 30 50-30z" fill="#243f8f"/>
+    <rect x="160" y="8" width="252" height="66" rx="30" fill="#3c3c3e"/>
+    <path d="M206 72l-26 30 50-30z" fill="#3c3c3e"/>
     <text x="286" y="52" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="28" fill="#fff">共匪軍備強大</text>
    </g>
    <!-- stamp -->
    <g transform="rotate(10 70 300)">
-    <rect x="18" y="262" width="118" height="74" fill="none" stroke="#243f8f" stroke-width="4"/>
-    <text x="77" y="296" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="24" fill="#243f8f">交付感化</text>
-    <text x="77" y="324" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#243f8f">(58)裁字45</text>
+    <rect x="18" y="262" width="118" height="74" fill="none" stroke="#3c3c3e" stroke-width="4"/>
+    <text x="77" y="296" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="24" fill="#3c3c3e">交付感化</text>
+    <text x="77" y="324" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#3c3c3e">(58)裁字45</text>
    </g>
   </svg>
  </div>
