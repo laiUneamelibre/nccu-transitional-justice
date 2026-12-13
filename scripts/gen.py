@@ -44,17 +44,10 @@ page("index.html","home","「政」在轉型中｜政大校園及在地白色恐
 </main>''')
 
 page("about.html","about","關於計劃｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono">01 ／ About</span><h1>關於計劃</h1></header>
-<main class="wrap">
+<main class="wrap about">
 <div id="intro"></div>
-<div class="mgrid" id="actions" style="margin:10px 0 48px"></div>
-<div class="duo">
-<section class="panel"><span class="mono">Walks</span><div><h2>走讀</h2><p id="walkintro"></p></div></section>
-<section class="panel"><span class="mono">Talks</span><div><h2>真人圖書館</h2><p id="libintro"></p></div></section>
-</div>
-<div class="chips" id="evfilter" role="group" aria-label="篩選活動" style="margin-top:24px;margin-bottom:0"><button class="chip" type="button" data-t="" aria-pressed="true">全部</button><button class="chip" type="button" data-t="走讀" aria-pressed="false">走讀</button><button class="chip" type="button" data-t="真人圖書館" aria-pressed="false">真人圖書館</button></div>
-<div class="evs" id="events" style="margin-top:12px"></div>
-<section class="esec"><h3>Route<small>走讀候選地點</small></h3><ol class="stops" id="stops"></ol></section>
-<p class="note" id="notice" style="margin-top:36px"></p>
+<section class="esec"><h3>計畫內容<small>What we do</small></h3><ol class="plan" id="plan"></ol></section>
+<p class="note" id="notice"></p>
 </main>''')
 
 page("people.html","people","前輩資訊｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono">02 ／ People</span><h1>前輩資訊</h1></header>

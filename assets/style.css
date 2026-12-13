@@ -246,3 +246,36 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
  *,*::before,*::after{animation:none!important;transition:none!important}
  .js .h-v span,.js .h-file,.js .h-body>*,.js .rv{opacity:1;transform:none;clip-path:none}
 }
+
+/* about: one clean list */
+.about .lead{margin-top:0}
+.meta{display:flex;flex-wrap:wrap;gap:0 40px;margin:0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.meta dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mute)}
+.meta dd{margin:0;font-weight:500}
+.plan{list-style:none;margin:0;padding:0}
+.plan>li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.plan .no{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;color:var(--grey)}
+.plan h4{font-size:24px;margin-bottom:6px}
+.plan p{margin:0;max-width:40em}
+.evl{list-style:none;margin:14px 0 0;padding:0}
+.evl li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:4px 16px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--rule);font-size:15px}
+.evl b{font-weight:500}
+.evl span{color:var(--mute)}
+.evl .when{font-family:var(--mono);font-size:12.5px}
+.evl .go{font-weight:700;text-decoration:none}
+.route{margin-top:12px}
+.route summary{display:inline-block;cursor:pointer;list-style:none;font-size:14.5px;padding:5px 14px;border:1px solid var(--grey);border-radius:999px;transition:border-color .2s,background-color .2s}
+.route summary::-webkit-details-marker{display:none}
+.route summary::after{content:" ▾";font-size:11px}
+.route[open] summary{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.route[open] summary::after{content:" ▴"}
+.route .stops{margin-top:8px}
+.about .note{margin-top:36px}
+@media (max-width:700px){
+ .plan>li{grid-template-columns:1.8em minmax(0,1fr);gap:10px;padding:18px 0}
+ .plan .no{font-size:22px}
+ .plan h4{font-size:21px}
+ .evl li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+ .evl li span:not(.when){grid-column:1;grid-row:2;font-size:13.5px}
+ .evl .when{grid-column:2;grid-row:1}
+}
