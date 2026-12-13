@@ -25,6 +25,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 const page=document.body.dataset.page;
 
+/* HOME: layout from data/site.json */
+if(page==='home')get('data/site.json').then(s=>{const L=s.layout||{};const N=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾'];
+ const line=document.querySelector('.h-line');if(line&&L.home_line)line.textContent=L.home_line;
+ const idx=document.querySelector('.h-idx'),items=(L.home_index||[]).filter(x=>x&&x.label&&safeUrl(x.href));
+ if(idx&&items.length)idx.innerHTML=items.map((x,i)=>`<li><a href="${esc(safeUrl(x.href))}"><i>${N[i]||i+1}</i><b>${esc(x.label)}</b><span class="mono">${esc(x.en||'')}</span><em aria-hidden="true">→</em></a></li>`).join('');
+}).catch(()=>{});
+
 /* ABOUT */
 if(page==='about')Promise.all([get('data/site.json'),get('data/events.json'),get('data/victims.json')]).then(([s,ev,v])=>{
  const by=Object.fromEntries(v.victims.map(x=>[x.slug,x.name]));
@@ -32,14 +39,15 @@ if(page==='about')Promise.all([get('data/site.json'),get('data/events.json'),get
  document.getElementById('intro').innerHTML=`<p class="lead rv">${esc(s.intro)}</p><dl class="meta rv"><div><dt>執行單位</dt><dd>${esc(s.org)}</dd></div><div><dt>計畫期程</dt><dd>${esc(s.period)}</dd></div></dl>`;
  const desc={'走讀':ev.walk_intro,'真人圖書館':ev.library_intro};
  const evs=t=>{const L=ev.events.filter(e=>e.type===t);return L.length?`<ul class="evl">${L.map(e=>{const u=safeUrl(e.link);return `<li><b>${esc(e.title)}</b><span>${esc(e.place)}</span><span class="when">${esc(e.date)}</span>${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">報名 →</a>`:''}</li>`}).join('')}</ul>`:''};
- const stops=t=>t!=='走讀'||!ev.stops?.length?'':`<details class="route"><summary>走讀候選地點 ${ev.stops.length} 處</summary><ol class="stops">${ev.stops.map(p=>`<li><div><b>${esc(p.name)}</b><p>${esc(p.text)}</p>${(p.victims||[]).filter(x=>by[x]).length?`<div class="who">${p.victims.filter(x=>by[x]).map(x=>`<a href="people.html#${esc(x)}">${esc(by[x])}</a>`).join('')}</div>`:''}</div></li>`).join('')}</ol></details>`;
+ const stops=t=>t!=='走讀'||!ev.stops?.length?'':`<details class="route"${(s.layout||{}).about_route_open?' open':''}><summary>走讀候選地點 ${ev.stops.length} 處</summary><ol class="stops">${ev.stops.map(p=>`<li><div><b>${esc(p.name)}</b><p>${esc(p.text)}</p>${(p.victims||[]).filter(x=>by[x]).length?`<div class="who">${p.victims.filter(x=>by[x]).map(x=>`<a href="people.html#${esc(x)}">${esc(by[x])}</a>`).join('')}</div>`:''}</div></li>`).join('')}</ol></details>`;
  document.getElementById('plan').innerHTML=s.actions.map((a,i)=>`<li class="rv"><span class="no">${N[i]||i+1}</span><div><h4>${esc(a.title)}</h4><p>${esc(desc[a.title]||a.text)}</p>${evs(a.title)}${stops(a.title)}</div></li>`).join('');
  document.getElementById('notice').textContent=s.notice;
  reveal();
 }).catch(fail);
 
 /* PEOPLE */
-if(page==='people')get('data/victims.json').then(d=>{
+if(page==='people')Promise.all([get('data/victims.json'),get('data/site.json').catch(()=>({}))]).then(([d,s])=>{
+ if((s.layout||{}).people_show_status===false)document.body.classList.add('nostatus');
  const V=d.victims,side=document.getElementById('side'),main=document.getElementById('main'),btn=document.getElementById('menubtn');
  const groups=d.groups.filter(g=>V.some(v=>v.group===g));
  side.innerHTML=`<label class="search"><span class="sr">搜尋前輩</span><input id="q" type="search" placeholder="搜尋姓名、案件" autocomplete="off"></label><ul><li><a class="all" href="#" data-s="">全部前輩 <small>${V.length}</small></a></li></ul>`+groups.map(g=>`<h3><span>${esc(g)}</span><span>${esc(EN[g]||'')}</span></h3><ul>${V.filter(v=>v.group===g).map(v=>`<li><a href="#${esc(v.slug)}" data-s="${esc(v.slug)}" data-k="${esc(v.name+v.tag+v.lead)}">${esc(v.name)} <small>${esc(v.life||'')}</small></a></li>`).join('')}</ul>`).join('');

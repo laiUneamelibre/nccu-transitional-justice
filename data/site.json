@@ -44,5 +44,27 @@
       "text": "計畫成員、指導老師與聯絡方式。",
       "status": "待補充"
     }
-  ]
+  ],
+  "layout": {
+    "home_line": "回到政大與木柵，認識在威權時代失去自由的師生與鄰人。",
+    "home_index": [
+      {
+        "label": "關於計劃",
+        "en": "About",
+        "href": "about.html"
+      },
+      {
+        "label": "前輩資訊",
+        "en": "People",
+        "href": "people.html"
+      },
+      {
+        "label": "相關資料",
+        "en": "Archive",
+        "href": "resources.html"
+      }
+    ],
+    "people_show_status": true,
+    "about_route_open": false
+  }
 }

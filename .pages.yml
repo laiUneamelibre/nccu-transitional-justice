@@ -176,6 +176,33 @@ content:
           - name: text
             label: 說明
             type: text
+      - name: layout
+        label: 版面配置
+        type: object
+        fields:
+          - name: home_line
+            label: 首頁標語（直排標題旁的一句話）
+            type: string
+          - name: home_index
+            label: 首頁目錄（拖曳排序，第一項顯示「壹」）
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: 中文名稱
+                type: string
+              - name: en
+                label: 英文小字
+                type: string
+              - name: href
+                label: 連到哪一頁（例如 about.html）
+                type: string
+          - name: people_show_status
+            label: 前輩資訊顯示進度標籤（初稿、待查等）
+            type: boolean
+          - name: about_route_open
+            label: 關於計劃頁的走讀地點預設展開
+            type: boolean
       - name: more
         label: 相關資料：待補充
         type: object
