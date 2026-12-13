@@ -7,7 +7,7 @@ const md=t=>esc(t).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\*\*(.+?)\*\*/g,'<b>$
 const link=(s)=>{const u=safeUrl(s.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)};
 const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
 const EN={'教職員':'Faculty','學生':'Students','畢業後遭關押':'Alumni','黑名單':'Blacklisted','木柵相關':'Muzha'};
-const COL={'教職員':'b-acc','學生':'b-ink','畢業後遭關押':'b-grey','黑名單':'b-sand','木柵相關':'b-paper'};
+const COL={'教職員':'g1','學生':'g2','畢業後遭關押':'g3','黑名單':'g4','木柵相關':'g5'};
 const ST=s=>`<span class="badge${s==='待查'?' warn':''}">${esc(s||'初稿')}</span>`;
 
 /* reveal */
@@ -21,10 +21,6 @@ top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'
 const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';top.classList.toggle('show',scrollY>600)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* tile spotlight follows the pointer */
-document.querySelectorAll('.tile').forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-const z=document.querySelector('.h-zheng b');
-if(z&&!reduce)addEventListener('pointermove',e=>{z.style.transform=`translate(${(e.clientX/innerWidth-.5)*-18}px,${(e.clientY/innerHeight-.5)*-18}px)`});
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 const page=document.body.dataset.page;
@@ -53,7 +49,7 @@ if(page==='people')get('data/victims.json').then(d=>{
  side.querySelector('#q').addEventListener('input',e=>{const q=e.target.value.trim();side.querySelectorAll('a[data-k]').forEach(a=>a.parentElement.hidden=q&&!a.dataset.k.includes(q))});
  const setOpen=o=>{side.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('b').textContent=o?'收起 ▴':'選單 ▾';document.body.classList.toggle('lock',o)};
  btn.addEventListener('click',()=>setOpen(!side.classList.contains('open')));
- const overview=()=>groups.map(g=>{const L=V.filter(v=>v.group===g);return `<section class="group rv"><div class="ghead ${COL[g]}"><span class="en">${esc(EN[g]||g)}</span><span class="zh">${esc(g)}</span><span class="n">${L.length} 位</span></div><div class="cards">${L.map(v=>`<a class="card" href="#${esc(v.slug)}"><b>${esc(v.name)}</b><span>${esc(v.tag)}</span><span>${esc(v.life||'')}</span><span class="st">${ST(v.status)}</span></a>`).join('')}</div></section>`}).join('');
+ const overview=()=>groups.map(g=>{const L=V.filter(v=>v.group===g);return `<section class="group rv"><div class="ghead ${COL[g]}"><span class="en">${esc(EN[g]||g)}</span><span class="zh">${esc(g)}</span><span class="n">${L.length} 位</span></div><div class="cards">${L.map(v=>`<a class="card" href="#${esc(v.slug)}"><span class="no mono">${String(V.indexOf(v)+1).padStart(2,'0')}</span><b>${esc(v.name)}</b><span>${esc(v.tag)}</span><span>${esc(v.life||'')}</span><span class="st">${ST(v.status)}</span></a>`).join('')}</div></section>`}).join('');
  const entry=v=>{const i=V.indexOf(v),p=V[(i-1+V.length)%V.length],n=V[(i+1)%V.length],pg=safeUrl(v.page);
   return `<article><header class="ehead"><div class="nm"><h2>${esc(v.name)}</h2><div class="meta"><span>${esc(v.life||'')}</span><span>${esc(v.tag)}</span>${ST(v.status)}</div></div><div class="grp"><span class="en">${esc(EN[v.group]||'')}</span><span>${esc(v.group)}</span></div></header>
   <p class="lead">${esc(v.lead)}</p>

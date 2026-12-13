@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,700;62.5,900&family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#e6e6e7,#131315);--paper:light-dark(#f7f7f7,#1b1b1d);--ink:light-dark(#141416,#e9e9eb);
+--bg:light-dark(#fafaf9,#131315);--paper:light-dark(#ffffff,#1b1b1d);--ink:light-dark(#141416,#e9e9eb);
 --mute:light-dark(#5c5c5e,#a3a3a5);--line:light-dark(#141416,#e9e9eb);--red:light-dark(#3c3c3e,#c9cacc);
 --bar:#141416;--barink:#969698;--hi:light-dark(#3c3c3e,#a7a9ac)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -154,6 +154,12 @@ footer{font-size:14px}
  .span .lbl{display:none}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+
+/* site-wide archive style */
+nav{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav a{color:var(--mute)}nav a:hover{color:var(--ink)}
+.bubble{border-radius:2px}
+.cards div,.layers div{border:1px solid light-dark(#cfcfd2,#3a3a3d);border-top-width:3px;border-radius:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
