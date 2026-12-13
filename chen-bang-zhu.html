@@ -7,9 +7,9 @@
 <meta name="claude:search" content="一位白色恐怖受難者的人物專題網頁，整理生平大事紀、案件關係、法條處置、感化期滿後多關的日子、平反經過、國家檔案目錄、辭條初稿與參考資料，也介紹它所屬的校園轉型正義計畫和其他受難者。暖灰底、黑色粗襯線大字、紅色重點，像展覽海報或人物檔案。讀者可以點每條資料連結查看原始出處。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,700;62.5,900&family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fafaf9,#131315);--paper:light-dark(#ffffff,#1b1b1d);--ink:light-dark(#141416,#e9e9eb);
 --mute:light-dark(#5c5c5e,#a3a3a5);--line:light-dark(#141416,#e9e9eb);--red:light-dark(#3c3c3e,#c9cacc);
 --bar:#141416;--barink:#969698;--hi:light-dark(#3c3c3e,#a7a9ac)}
@@ -31,11 +31,6 @@ p{margin:0 0 1em}
 .read{max-width:42em}
 .scroll{overflow-x:auto}
 
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--bar);color:#e1e1e3;display:flex;gap:4px 20px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
-nav b{font-family:"Noto Serif TC",serif;font-size:18px;margin-right:8px}
-nav a{text-decoration:none;font-size:15px;padding:6px 0;color:#c5c5c7}
-nav a:hover{color:#fff}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
@@ -155,24 +150,67 @@ footer{font-size:14px}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 
-/* site-wide archive style */
-nav{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
-nav a{color:var(--mute)}nav a:hover{color:var(--ink)}
+/* site-wide archive style: simple and clean */
+.sbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,48px);background:light-dark(rgba(250,250,249,.94),rgba(19,19,21,.94));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid light-dark(#cfcfd2,#3a3a3d)}
+.sbar .brand{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;letter-spacing:.06em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.snav{display:flex;gap:4px}
+.snav a{position:relative;display:flex;align-items:baseline;gap:6px;text-decoration:none;font-size:15px;padding:8px 12px;color:var(--mute);white-space:nowrap}
+.snav a i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10.5px;opacity:.7}
+.snav a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:linear-gradient(100deg,#d9dadd,#b3b6ba 38%,#eceef0 55%,#a9acb1);transform:scaleX(0);transition:transform .4s cubic-bezier(.22,.7,.1,1)}
+.snav a:hover{color:var(--ink)}.snav a:hover::after{transform:scaleX(1)}
+.snav a[aria-current=page]{color:var(--ink);font-weight:700}.snav a[aria-current=page]::after{background:var(--ink);transform:scaleX(1)}
+.crumb{position:sticky;top:56px;z-index:19;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,48px);height:46px;background:var(--bg);border-bottom:1px solid light-dark(#cfcfd2,#3a3a3d);font-size:14.5px}
+.crumb>a{text-decoration:none;color:var(--mute)}.crumb>a:hover{color:var(--ink)}
+.toc{position:relative}
+.toc summary{list-style:none;cursor:pointer;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;user-select:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:" ▾";font-size:11px}
+.toc[open] summary{background:var(--ink);color:var(--bg)}
+.toc ol{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px 0;list-style:none;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:2px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);counter-reset:c}
+.toc li a{display:flex;gap:12px;padding:7px 16px;text-decoration:none;font-size:15px}
+.toc li a::before{counter-increment:c;content:counter(c,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute);padding-top:3px}
+.toc li a:hover{background:light-dark(#efeff0,#26262a)}
+html{scroll-padding-top:116px}
+/* calmer type and rules */
+h1,h2,.gap,.strip,.bubble{font-weight:700}
+.num{font-family:"Noto Serif TC",serif;font-stretch:100%;font-weight:700}
+.hero h1{font-size:clamp(64px,11vw,140px);letter-spacing:.08em}
+.hgrid{grid-template-columns:minmax(0,1fr)}
+.strip{background:none;color:var(--ink);padding:0;margin:8px 0 18px;font-size:clamp(22px,2.6vw,30px)}
+.draft{border-width:1px;border-radius:2px}
+.figs{border-top-width:1px}
+.black{background:var(--bg);color:var(--ink);border-top:1px solid light-dark(#cfcfd2,#3a3a3d)}
+.black h2{color:var(--ink)}.black a{color:inherit}.black .mute{color:var(--mute)}
+.band{border-top:1px solid light-dark(#cfcfd2,#3a3a3d)}
+.span{border:1px solid var(--line)}.span div{color:#fff}
+.qs li{border-top-color:light-dark(#cfcfd2,#3a3a3d)}
+.tl li.k{border-top-width:1px;border-top-color:var(--ink)}
+.chain span{border-width:1px;border-radius:2px}
+.law{border-width:1px}.law div{border-right-width:1px}
 .bubble{border-radius:2px}
-.cards div,.layers div{border:1px solid light-dark(#cfcfd2,#3a3a3d);border-top-width:3px;border-radius:2px}
+.cards div,.layers div{border:1px solid light-dark(#cfcfd2,#3a3a3d);border-top:2px solid var(--ink);border-radius:2px}
+.layers div.r{border-top-color:var(--red)}
+.steps{border-top-width:1px}
+.fn{border-top-width:1px}
+footer.band{font-size:13.5px}
+@media(max-width:700px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .sbar{height:50px;padding:0 16px}
+ .snav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:light-dark(rgba(250,250,249,.96),rgba(19,19,21,.96));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .snav a{flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;padding:6px 2px;font-size:13.5px;white-space:normal;text-align:center;line-height:1.25}
+ .snav a::after{left:28%;right:28%;top:0;bottom:auto}
+ .crumb{top:50px;padding:0 16px}
+ html{scroll-padding-top:106px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav aria-label="章節">
-<a href="people.html#chen-bang-zhu" style="color:#fff;font-weight:700">← 前輩資訊</a>
-<b>陳邦助</b>
-<a href="#plan">計畫</a><a href="#life">大事紀</a><a href="#case">案件</a><a href="#law">裁定</a><a href="#camp">生教所</a><a href="#redress">平反</a><a href="#files">國家檔案</a><a href="#gaps">待查</a><a href="#talk">討論</a><a href="#entry">辭條初稿</a><a href="#others">政大受難者</a><a href="#refs">資料</a>
-</nav>
+<header class="sbar"><a class="brand" href="index.html">「政」在轉型中</a><nav class="snav" aria-label="主選單"><a href="index.html"><i>00</i>首頁</a><a href="about.html"><i>01</i>關於計劃</a><a href="people.html" aria-current="page"><i>02</i>前輩資訊</a><a href="resources.html"><i>03</i>相關資料</a></nav></header>
+<div class="crumb"><a href="people.html#chen-bang-zhu">← 回到前輩資訊</a><details class="toc"><summary>本頁章節</summary><ol><li><a href="#plan">計畫</a></li><li><a href="#life">大事紀</a></li><li><a href="#case">案件</a></li><li><a href="#law">裁定</a></li><li><a href="#camp">生教所</a></li><li><a href="#redress">平反</a></li><li><a href="#files">國家檔案</a></li><li><a href="#gaps">待查</a></li><li><a href="#talk">討論</a></li><li><a href="#entry">辭條初稿</a></li><li><a href="#others">政大受難者</a></li><li><a href="#refs">資料</a></li></ol></details></div>
 
 <header class="band hero">
-<div class="ghost num" aria-hidden="true">1968</div>
 <div class="in hgrid">
  <div>
   <span class="draft mono">平反小組第三次組會．2026.12.13．初稿，待組內討論與檔案核對</span>
@@ -180,39 +218,6 @@ nav a{color:var(--mute)}nav a:hover{color:var(--ink)}
   <div class="strip">一本書、一句話、三年感化</div>
   <p class="lead">1968 年，30 歲的政大學生陳邦助讀了別人借的《阿Q正傳》，又轉述了一句「共匪軍備強大」。警總沒有審判他，直接裁定感化三年；期滿後，他又被多關了三個月。</p>
   <p class="mono">報告：王家芃、賴昱汝</p>
- </div>
- <div class="art" aria-hidden="true">
-  <svg viewBox="0 0 420 380">
-   <defs>
-    <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#d4d4d6"/><stop offset="1" stop-color="#f1f1f3"/></linearGradient>
-   </defs>
-   <ellipse cx="200" cy="352" rx="170" ry="14" fill="#141416" opacity=".18"/>
-   <!-- book -->
-   <g transform="rotate(-8 200 220)">
-    <rect x="96" y="70" width="210" height="280" fill="#141416"/>
-    <rect x="102" y="76" width="198" height="268" fill="url(#pg)"/>
-    <rect x="96" y="70" width="22" height="280" fill="#29292b"/>
-    <rect x="300" y="76" width="10" height="268" fill="#b7b7b9"/>
-    <path d="M300 80h10M300 92h10M300 104h10M300 116h10M300 128h10M300 140h10M300 152h10M300 164h10M300 176h10M300 188h10M300 200h10M300 212h10M300 224h10M300 236h10M300 248h10M300 260h10M300 272h10M300 284h10M300 296h10M300 308h10M300 320h10M300 332h10" stroke="#9d9d9f" stroke-width="1"/>
-    <text x="214" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="62" fill="#141416">阿Q</text>
-    <text x="214" y="236" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="46" fill="#141416">正傳</text>
-    <rect x="150" y="262" width="128" height="3" fill="#141416"/>
-    <text x="214" y="294" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="500" font-size="20" fill="#5c5c5e">魯迅</text>
-    <path d="M250 70v118l14-12 14 12V70z" fill="#3c3c3e"/>
-   </g>
-   <!-- bubble -->
-   <g>
-    <rect x="160" y="8" width="252" height="66" rx="30" fill="#3c3c3e"/>
-    <path d="M206 72l-26 30 50-30z" fill="#3c3c3e"/>
-    <text x="286" y="52" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="28" fill="#fff">共匪軍備強大</text>
-   </g>
-   <!-- stamp -->
-   <g transform="rotate(10 70 300)">
-    <rect x="18" y="262" width="118" height="74" fill="none" stroke="#3c3c3e" stroke-width="4"/>
-    <text x="77" y="296" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="24" fill="#3c3c3e">交付感化</text>
-    <text x="77" y="324" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#3c3c3e">(58)裁字45</text>
-   </g>
-  </svg>
  </div>
 </div>
 <div class="in figs">
@@ -569,5 +574,6 @@ document.getElementById('ocards').innerHTML=oth.map(([n,r,c,x])=>`<div><b class=
 document.getElementById('reflist').innerHTML=refs.map(([u,t])=>`<li>${A(u,t)}</li>`).join('')+'<li>季季《行走的樹：追懷我與「民主台灣聯盟案」的時代》，印刻，2015 增訂版</li>';
 }
 </script>
+<script>{const t=document.querySelector(".toc");t&&t.addEventListener("click",e=>{if(e.target.closest("a"))t.open=false});document.addEventListener("click",e=>{if(t&&t.open&&!t.contains(e.target))t.open=false})}</script>
 </body>
 </html>
