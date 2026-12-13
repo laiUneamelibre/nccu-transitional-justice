@@ -1,0 +1,192 @@
+# Pages CMS 後台設定：https://app.pagescms.org/
+media:
+  input: assets/uploads
+  output: assets/uploads
+content:
+  - name: people
+    label: 前輩資訊
+    type: file
+    path: data/victims.json
+    fields:
+      - name: groups
+        label: 分類（依這個順序顯示）
+        type: string
+        list: true
+      - name: victims
+        label: 前輩
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: 網址代稱（英文小寫與連字號，例如 chen-bang-zhu）
+            type: string
+            required: true
+          - name: name
+            label: 姓名
+            type: string
+            required: true
+          - name: group
+            label: 分類
+            type: select
+            options:
+              values: [教職員, 學生, 畢業後遭關押, 黑名單, 木柵相關]
+          - name: tag
+            label: 一行身分說明
+            type: string
+          - name: life
+            label: 生卒年
+            type: string
+          - name: status
+            label: 進度
+            type: select
+            options:
+              values: [已核對, 初稿, 待補, 待查]
+          - name: page
+            label: 專題頁檔名（沒有就留空）
+            type: string
+          - name: archives
+            label: 國家檔案筆數
+            type: number
+          - name: lead
+            label: 開頭摘要
+            type: text
+          - name: facts
+            label: 重點欄位
+            type: object
+            list: true
+            fields:
+              - name: k
+                label: 欄位
+                type: string
+              - name: v
+                label: 內容
+                type: string
+          - name: timeline
+            label: 大事紀
+            type: object
+            list: true
+            fields:
+              - name: date
+                label: 日期
+                type: string
+              - name: text
+                label: 事件
+                type: string
+          - name: body
+            label: 待查與說明（空一行分段；**粗體**；[文字](網址)）
+            type: text
+          - name: sources
+            label: 資料來源
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: 名稱
+                type: string
+              - name: url
+                label: 網址
+                type: string
+  - name: activities
+    label: 關於計劃：走讀與真人圖書館
+    type: file
+    path: data/events.json
+    fields:
+      - name: walk_intro
+        label: 走讀介紹
+        type: text
+      - name: library_intro
+        label: 真人圖書館介紹
+        type: text
+      - name: events
+        label: 活動場次
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: 類型
+            type: select
+            options:
+              values: [走讀, 真人圖書館]
+          - name: title
+            label: 名稱
+            type: string
+          - name: date
+            label: 日期與時間
+            type: string
+          - name: place
+            label: 地點
+            type: string
+          - name: text
+            label: 說明
+            type: text
+          - name: status
+            label: 狀態
+            type: select
+            options:
+              values: [籌備中, 開放報名, 已額滿, 已結束]
+          - name: link
+            label: 報名網址
+            type: string
+      - name: stops
+        label: 走讀地點
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 地點
+            type: string
+          - name: text
+            label: 說明
+            type: text
+          - name: victims
+            label: 相關前輩（填網址代稱）
+            type: string
+            list: true
+  - name: site
+    label: 網站文字
+    type: file
+    path: data/site.json
+    fields:
+      - name: title
+        label: 計畫名稱
+        type: string
+      - name: subtitle
+        label: 副標
+        type: string
+      - name: org
+        label: 執行單位
+        type: string
+      - name: period
+        label: 執行期間
+        type: string
+      - name: intro
+        label: 計畫介紹
+        type: text
+      - name: notice
+        label: 頁尾說明
+        type: text
+      - name: actions
+        label: 計畫工作項目
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 項目
+            type: string
+          - name: text
+            label: 說明
+            type: text
+      - name: more
+        label: 相關資料：待補充
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 項目
+            type: string
+          - name: text
+            label: 說明
+            type: text
+          - name: status
+            label: 狀態
+            type: string
