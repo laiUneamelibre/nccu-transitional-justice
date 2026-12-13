@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陳邦助｜平反小組</title>
+<meta name="claude:search" content="一位白色恐怖受難者的人物專題網頁，整理生平大事紀、案件關係、法條處置、感化期滿後多關的日子、平反經過、國家檔案目錄、辭條初稿與參考資料，也介紹它所屬的校園轉型正義計畫和其他受難者。暖灰底、黑色粗襯線大字、紅色重點，像展覽海報或人物檔案。讀者可以點每條資料連結查看原始出處。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,700;62.5,900&family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e4e0da,#141312);--paper:light-dark(#f2efea,#1d1b1a);--ink:light-dark(#151413,#ece8e2);
+--mute:light-dark(#5f5b56,#a8a29b);--line:light-dark(#151413,#ece8e2);--red:light-dark(#b3261e,#e0483f);
+--bar:#151413;--barink:#9a958f;--hi:light-dark(#b3261e,#c8352c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:21px;line-height:1.3;margin-bottom:6px}
+p{margin:0 0 1em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.num{font-family:"Noto Serif Display",serif;font-stretch:62.5%;font-weight:900;line-height:.9}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.read{max-width:42em}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bar);color:#e4e0da;display:flex;gap:4px 20px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Noto Serif TC",serif;font-size:18px;margin-right:8px}
+nav a{text-decoration:none;font-size:15px;padding:6px 0;color:#c9c4bd}
+nav a:hover{color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
+.ghost{position:absolute;right:-2vw;top:-2vw;font-size:clamp(180px,34vw,460px);color:transparent;-webkit-text-stroke:2px var(--mute);opacity:.35;pointer-events:none;user-select:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.draft{display:inline-block;border:1.5px solid var(--ink);padding:2px 10px;margin-bottom:18px}
+.hero h1{font-size:clamp(76px,15vw,184px);letter-spacing:.02em}
+.strip{display:inline-block;background:var(--bar);color:var(--barink);font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3.2vw,38px);line-height:1.2;padding:8px 16px;margin:14px 0 18px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:30em}
+.art svg{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.figs div{padding:14px 12px 4px 0;border-right:1px solid var(--line)}
+.figs div:last-child{border:0}
+.figs .num{font-size:clamp(54px,8vw,104px);display:block}
+.figs .num.r{color:var(--red)}
+.figs span{font-size:15px;color:var(--mute)}
+
+/* bars */
+.black{background:var(--bar);color:#e4e0da}
+.black h2{color:var(--barink)}
+.black a{color:#e4e0da}
+.black .mute{color:#a8a29b}
+.span{display:flex;height:64px;margin:28px 0 8px;border:2px solid #e4e0da}
+.span div{display:flex;align-items:end;padding:6px 8px;font-size:14px;line-height:1.2;overflow:hidden}
+.span .s1{background:#6d6862}.span .s2{background:#3a3734}.span .s3{background:#c8352c;color:#fff}
+.legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .d{font-family:"IBM Plex Mono",monospace;font-size:14px;padding-top:4px}
+.tl li.k .d{color:var(--red);font-weight:500}
+.tl li.k{border-top:3px solid var(--red)}
+.tl .src{font-size:14px;color:var(--mute)}
+.tl .src a{color:var(--mute)}
+
+/* case */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:20px 0 26px}
+.chain span{border:2px solid var(--ink);padding:6px 12px;font-weight:700;background:var(--paper)}
+.chain span.me{background:var(--red);border-color:var(--red);color:#fff}
+.chain i{font-style:normal;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:10px;margin:18px 0}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bars s{display:block;height:26px;background:var(--ink);text-decoration:none;color:var(--bg);font:500 13px/26px "IBM Plex Mono",monospace;padding-left:8px;white-space:nowrap}
+.bars .r s{background:var(--red);color:#fff}
+.bubble{position:relative;display:inline-block;background:var(--red);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3vw,30px);padding:10px 18px;border-radius:22px;margin:6px 0 22px}
+.bubble::after{content:"";position:absolute;left:28px;bottom:-14px;border:14px solid transparent;border-top-color:var(--red);border-bottom:0}
+ul.dot{padding-left:1.1em;margin:0}
+ul.dot li{margin-bottom:.6em}
+
+/* law */
+.law{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0;border:2px solid var(--ink)}
+.law div{padding:18px 16px;border-right:2px solid var(--ink)}
+.law div:last-child{border:0}
+.law .on{background:var(--red);color:#fff}
+.law b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:4px 0 8px}
+blockquote{margin:0 0 1em;padding:4px 0 4px 18px;border-left:4px solid var(--red);font-family:"Noto Serif TC",serif;font-weight:500;font-size:18px}
+
+/* layers */
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.layers div{background:var(--paper);padding:16px;border-top:6px solid var(--ink)}
+.layers div.r{border-top-color:var(--red)}
+.layers .num{font-size:60px;display:block;margin-bottom:6px}
+.gap{margin-top:30px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3vw,32px);line-height:1.3}
+.gap em{font-style:normal;color:var(--red)}
+
+/* table */
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:26px}
+.grid3 .num{font-size:72px;color:var(--red);display:block}
+.qs{counter-reset:q;list-style:none;padding:0;margin:20px 0 0}
+.qs li{padding:12px 0;border-top:1px solid #6d6862;font-size:18px}
+
+/* entry */
+.entry{background:var(--paper);padding:clamp(22px,4vw,56px);margin-top:26px}
+.entry h3{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+.entry p{font-family:"Noto Serif TC",serif;font-weight:500;font-size:17.5px;line-height:1.95;text-indent:2em}
+.entry sup a{color:var(--red);text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:0 1px}
+.fn{font-size:14.5px;color:var(--mute);margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.fn ol{padding-left:1.6em;margin:0}
+.fn li{margin-bottom:6px}
+.fn li:target{color:var(--ink);background:light-dark(#efd9d6,#3a1f1c)}
+.refs{columns:2 22em;column-gap:40px;padding-left:1.1em;margin:20px 0 0}
+.refs li{break-inside:avoid;margin-bottom:10px}
+.note{font-size:14px;color:var(--mute)}
+footer{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:30px;border-top:3px solid var(--line)}
+.steps div{padding:10px 10px 12px 0;border-right:1px solid var(--line);font-size:15px;line-height:1.5}
+.steps div:last-child{border:0}
+.steps b{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:4px}
+.steps .now b{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:14px;margin-top:26px}
+.cards div{background:var(--paper);padding:16px;border-top:6px solid var(--ink)}
+.cards .num{font-size:52px;display:block}
+.files td:first-child{white-space:nowrap}
+
+@media(max-width:860px){
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps div:nth-child(3){border-right:0}
+ .hgrid,.two{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:520px}
+ .layers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figs div:nth-child(2){border-right:0}
+ .law{grid-template-columns:minmax(0,1fr)}
+ .law div{border-right:0;border-bottom:2px solid var(--ink)}
+ .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .span .lbl{display:none}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="章節">
+<b>陳邦助</b>
+<a href="#plan">計畫</a><a href="#life">大事紀</a><a href="#case">案件</a><a href="#law">裁定</a><a href="#camp">生教所</a><a href="#redress">平反</a><a href="#files">國家檔案</a><a href="#gaps">待查</a><a href="#talk">討論</a><a href="#entry">辭條初稿</a><a href="#others">政大受難者</a><a href="#refs">資料</a>
+</nav>
+
+<header class="band hero">
+<div class="ghost num" aria-hidden="true">1968</div>
+<div class="in hgrid">
+ <div>
+  <span class="draft mono">平反小組第三次組會．2026.12.13．初稿，待組內討論與檔案核對</span>
+  <h1>陳邦助</h1>
+  <div class="strip">一本書、一句話、三年感化</div>
+  <p class="lead">1968 年，30 歲的政大學生陳邦助讀了別人借的《阿Q正傳》，又轉述了一句「共匪軍備強大」。警總沒有審判他，直接裁定感化三年；期滿後，他又被多關了三個月。</p>
+  <p class="mono">報告：王家芃、賴昱汝</p>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 420 380">
+   <defs>
+    <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#d9d3ca"/><stop offset="1" stop-color="#f4f0ea"/></linearGradient>
+   </defs>
+   <ellipse cx="200" cy="352" rx="170" ry="14" fill="#151413" opacity=".18"/>
+   <!-- book -->
+   <g transform="rotate(-8 200 220)">
+    <rect x="96" y="70" width="210" height="280" fill="#151413"/>
+    <rect x="102" y="76" width="198" height="268" fill="url(#pg)"/>
+    <rect x="96" y="70" width="22" height="280" fill="#2b2826"/>
+    <rect x="300" y="76" width="10" height="268" fill="#bdb6ab"/>
+    <path d="M300 80h10M300 92h10M300 104h10M300 116h10M300 128h10M300 140h10M300 152h10M300 164h10M300 176h10M300 188h10M300 200h10M300 212h10M300 224h10M300 236h10M300 248h10M300 260h10M300 272h10M300 284h10M300 296h10M300 308h10M300 320h10M300 332h10" stroke="#a49c90" stroke-width="1"/>
+    <text x="214" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="62" fill="#151413">阿Q</text>
+    <text x="214" y="236" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="46" fill="#151413">正傳</text>
+    <rect x="150" y="262" width="128" height="3" fill="#151413"/>
+    <text x="214" y="294" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="500" font-size="20" fill="#5f5b56">魯迅</text>
+    <path d="M250 70v118l14-12 14 12V70z" fill="#b3261e"/>
+   </g>
+   <!-- bubble -->
+   <g>
+    <rect x="160" y="8" width="252" height="66" rx="30" fill="#b3261e"/>
+    <path d="M206 72l-26 30 50-30z" fill="#b3261e"/>
+    <text x="286" y="52" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="28" fill="#fff">共匪軍備強大</text>
+   </g>
+   <!-- stamp -->
+   <g transform="rotate(10 70 300)">
+    <rect x="18" y="262" width="118" height="74" fill="none" stroke="#b3261e" stroke-width="4"/>
+    <text x="77" y="296" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="24" fill="#b3261e">交付感化</text>
+    <text x="77" y="324" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#b3261e">(58)裁字45</text>
+   </g>
+  </svg>
+ </div>
+</div>
+<div class="in figs">
+ <div><b class="num">30</b><span>被捕時的年齡</span></div>
+ <div><b class="num">3年</b><span>裁定感化，未經審判</span></div>
+ <div><b class="num r">92日</b><span>期滿後仍被羈押</span></div>
+ <div><b class="num">54年</b><span>出獄到「多關」被平復</span></div>
+</div>
+</header>
+
+<section class="band" id="plan" style="background:var(--paper)">
+<div class="in two">
+ <div>
+  <h2>「政」在轉型中</h2>
+  <p style="margin-top:18px">這個網站是「「政」在轉型中—認識政大校園及在地威權歷史計劃」的辭條工作頁。計畫由國立政治大學台灣史研究所提出，向教育部申請轉型正義教育補助，執行期間 2026 年 8 月 1 日到 2027 年 5 月 31 日，趕在政大建校百年前，把校園裡較少被正面談及的威權歷史帶回來。</p>
+  <p>陳邦助是第一篇辭條。案發時他是政大學生，之後會和其他政大教職員、學生受難者的辭條放在一起。</p>
+ </div>
+ <div>
+  <div class="layers" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
+   <div class="r"><h3>名譽回復平反儀式</h3>和教育部、政大校方合作，為受難的教職員與學生或其家屬頒發畢業證書、榮譽教師證書或服務證明書。預計 2027 年 5 月上半舉行。</div>
+   <div><h3>紀念刊物</h3>以紙上展覽和短文轉譯政治檔案，共 3 期、每期 500 本，2027 年 4 月到 5 月在校內發放，之後數位公開。</div>
+   <div><h3>走讀</h3>2 場校園與文山區人權地景走讀，辨識校內的威權象徵與在地歷史。</div>
+   <div><h3>真人圖書館</h3>2 場，邀請政治受難者或家屬親自分享生命經歷。</div>
+  </div>
+ </div>
+</div>
+<div class="in">
+ <div class="steps" id="steps"></div>
+ <p class="note">時程依計畫申請書（修正版）的工作期程。</p>
+</div>
+</section>
+
+<section class="band black" id="span">
+<div class="in">
+ <h2>失去自由的 1,186 天</h2>
+ <div class="span" role="img" aria-label="1968年7月22日到1971年10月21日的比例條：羈押122天、感化973天、期滿後多關92天">
+  <div class="s1" id="sp1"><span class="lbl">羈押</span></div>
+  <div class="s2" id="sp2"><span class="lbl">生教所感化三年</span></div>
+  <div class="s3" id="sp3">92日</div>
+ </div>
+ <div class="legend mono"><span>1968.7.22 羈押</span><span>1968.11.21 送生教所</span><span>1971.7.22 期滿</span><span>1971.10.18 開釋</span></div>
+ <p class="mute note" style="margin-top:14px">國家檔案目錄顯示，國防部到 1971.9.18 才同意他結訓，晚於期滿近兩個月。期滿後羈押日數依<a href="https://www.moj.gov.tw/media/34139/" target="_blank" rel="noopener">法務部平復名冊（一）序號 168</a>，計到 10.21 共 92 日；國家人權記憶庫記開釋日為 10.18，兩者待以原始檔案核對。</p>
+</div>
+</section>
+
+<section class="band" id="life">
+<div class="in">
+ <h2>生平大事紀</h2>
+ <ol class="tl" id="tl"></ol>
+</div>
+</section>
+
+<section class="band" id="case" style="background:var(--paper)">
+<div class="in two">
+ <div>
+  <h2>他被捲進的案子</h2>
+  <p style="margin-top:18px">1968 年 5 月到 6 月，警總以讀書會、閱讀魯迅與左翼書刊、組成「民主台灣聯盟」為由，逮捕陳映真等 36 人，22 人後來查明沒有涉案而釋放。陳邦助不是讀書會成員，是被一條人際線拉進來的。</p>
+  <div class="chain"><span>張茂男</span><i>介紹認識</i><span>陳述孔</span><i>借閱《阿Q正傳》</i><span class="me">陳邦助</span><i>轉述言論</i><span>游明福等人</span></div>
+  <div class="bubble">共匪軍備強大</div>
+  <p class="note">他被指控轉述的話，出自裁定書內容，見<a href="https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/3274" target="_blank" rel="noopener">國家人權記憶庫．陳邦助</a>。</p>
+  <ul class="dot">
+   <li><b>告密</b>：《聯合報》記者楊蔚是警總線民，告發陳映真等人。（<a href="https://zh.wikipedia.org/wiki/%E6%B0%91%E4%B8%BB%E5%8F%B0%E7%81%A3%E8%81%AF%E7%9B%9F%E6%A1%88" target="_blank" rel="noopener">維基百科</a>、<a href="https://www.mirrormedia.mg/story/amp/20170213pol001" target="_blank" rel="noopener">鏡週刊</a>）</li>
+   <li><b>碩果專案</b>：國家安全局有一案「碩果專案」（1967 到 1976 年），摘要說是警總保安處破獲「民主台灣聯盟」並逮捕成員，附判決書、組織關係圖和偵訊日誌。這是追查本案最核心的一卷。（國家檔案目錄，檔號 A803000000A/0057/C061003/1）</li>
+   <li><b>審判</b>：1968.11.8 軍事法庭秘密審判，公設辯護人是警總軍法官。（<a href="https://www.storm.mg/article/740020" target="_blank" rel="noopener">季季，風傳媒</a>）</li>
+   <li><b>國際報導</b>：1968.11.23《紐約時報》包德甫報導這是近年最大規模的政治異議人士逮捕，臺灣報紙沒有報導。（<a href="https://www.storm.mg/article/740020" target="_blank" rel="noopener">風傳媒</a>）</li>
+  </ul>
+ </div>
+ <div>
+  <h3>主案判刑與另案感化</h3>
+  <p class="note">主案 1968.12.31 判決定讞；另案 7 人以裁定交付感化（<a href="https://www.storm.mg/article/740020" target="_blank" rel="noopener">季季，風傳媒</a>）。</p>
+  <div class="bars" id="bars"></div>
+  <blockquote>「陳映和同學王玉江、陳金吉、賴恆憲、張茂男、陳邦助、吉樹甫及王小虹（女），則以另案感化三年。」</blockquote>
+  <p class="note">季季，〈什麼樣的思想才正確？記「民主台灣聯盟案」五十周年〉，2018.12.24。她也寫到王小虹的丈夫是駐德國外交官。</p>
+  <h3 style="margin-top:26px">同一份裁定書裡的張茂男</h3>
+  <p>1939 年生，臺北縣人，案發時 29 歲。裁定書認定他「接受左傾思想灌輸」、閱讀《毛澤東選集》、《魯迅全集》。兩人都沒有被指控任何行動，罪名全是讀了什麼、說了什麼。（<a href="https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/2672" target="_blank" rel="noopener">國家人權記憶庫．張茂男</a>）</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="law">
+<div class="in">
+ <h2>感化，是不走審判的那條路</h2>
+ <p class="read" style="margin-top:18px">警總依<a href="https://www.6laws.net/6law/law/%E6%88%A1%E4%BA%82%E6%99%82%E6%9C%9F%E6%AA%A2%E8%82%85%E5%8C%AA%E8%AB%9C%E6%A2%9D%E4%BE%8B.htm" target="_blank" rel="noopener">《戡亂時期檢肅匪諜條例》第 8 條</a>第 1 項第 2 款，以（58）裁字第 45 號裁定陳邦助、張茂男、王小虹等人「各交付感化 3 年」。這條法律給治安機關三種處置：</p>
+ <div class="law">
+  <div><span class="mono">第 1 款</span><b>予以釋放</b>罪嫌不足者。</div>
+  <div class="on"><span class="mono">第 2 款</span><b>交付感化</b>情節輕微而有感化必要者。不必起訴，不必罪證顯著。</div>
+  <div><span class="mono">第 3 款</span><b>依法審判</b>罪證顯著者。</div>
+ </div>
+ <p class="read">2002 年補償基金會審查時，理由直接點出問題：原裁定處罰的是閱讀書籍、傳述言論，屬於言論思想層次。（<a href="https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/3274" target="_blank" rel="noopener">國家人權記憶庫</a>）</p>
+</div>
+</section>
+
+<section class="band black" id="camp">
+<div class="in two">
+ <div>
+  <h2>臺灣省生產教育實驗所</h2>
+  <p style="margin-top:18px">陳邦助 1968.11.21 被送到這裡。感化的內容是上課加強制勞動，核心是思想檢查與思想改造；期滿要考核通過才能離開，這解釋了他為什麼期滿還被多關。</p>
+  <p class="mute">現場照片授權只限在國家人權記憶庫網站瀏覽，請<a href="https://memory.nhrm.gov.tw/TopicExploration/LocationSpace/Detail/81" target="_blank" rel="noopener">點此開啟空間資料頁</a>看 4 張照片。</p>
+ </div>
+ <div>
+  <table class="stack">
+   <thead><tr><th>項目</th><th>內容</th></tr></thead>
+   <tbody>
+    <tr><td>位置</td><td>新北市土城區仁愛路 23 號（原臺北縣土城鄉清水坑），今為新北市後備指揮部，原建築已不存在</td></tr>
+    <tr><td>沿革</td><td>1954.7.1 成立；1971 年改隸警總；1974 年改名仁愛教育實驗所；解嚴後裁撤</td></tr>
+    <tr><td>收容</td><td>解嚴前至少 2,260 人在此受感化，多數女性政治犯也在這裡</td></tr>
+    <tr><td>不義遺址</td><td>2022.2.9 由促轉會審定</td></tr>
+   </tbody>
+  </table>
+  <p class="mute note" style="margin-top:10px">資料：<a href="https://memory.nhrm.gov.tw/TopicExploration/LocationSpace/Detail/81" target="_blank" rel="noopener">記憶庫．空間</a>、<a href="https://memory.nhrm.gov.tw/NormalNode/Detail/157?MenuNode=12" target="_blank" rel="noopener">記憶庫．生教所</a></p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="redress">
+<div class="in">
+ <h2>國家承認錯誤，分了四步</h2>
+ <div class="layers">
+  <div><b class="num">2001</b><h3>賠償</h3>《戒嚴時期人民受損權利回復條例》，士林地院 90 年度賠字第 33 號。（<a href="https://www.moj.gov.tw/media/34139/" target="_blank" rel="noopener">法務部名冊</a>）</div>
+  <div><b class="num">2002</b><h3>補償</h3>2000.11 本人申請，2002.6 通過。（<a href="https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/3274" target="_blank" rel="noopener">記憶庫</a>）</div>
+  <div><b class="num">2019</b><h3>撤銷處分</h3>促轉會 2019.5.30 公告撤銷，名單是徐維琛等 2,006 人，陳映真也在內。（<a href="https://www.cna.com.tw/news/firstnews/201905300340.aspx" target="_blank" rel="noopener">中央社</a>）</div>
+  <div class="r"><b class="num" style="color:var(--red)">2025</b><h3>平復 92 日</h3>法務部 2025.12.30 公告平復翁水上等人，包括他期滿後羈押的 92 日。公告日期已由國家檔案目錄確認。</div>
+ </div>
+ <p class="gap read">錢先補了，處分本身被承認不法要等到 2019 年；「期滿不放」被單獨承認，<em>離他出獄已經 54 年</em>。</p>
+</div>
+</section>
+
+<section class="band black" id="files">
+<div class="in">
+ <h2>國家檔案裡的陳邦助</h2>
+ <p class="read" style="margin-top:18px">國家檔案目錄在陳邦助名下列出 9 筆檔案，其中 3 筆已公開全文影像，可以直接點開看。目錄是依關鍵字找出來的，有幾筆和他的關係還要逐卷確認。</p>
+ <div class="scroll">
+ <table class="stack files">
+  <thead><tr><th>時間</th><th>案名</th><th>產生者</th><th>和他的關係</th></tr></thead>
+  <tbody id="ftab"></tbody>
+ </table>
+ </div>
+ <p class="mute note" style="margin-top:12px">資料：平反小組整理的〈政大受難者檔案目錄〉與〈已公開全文影像連結〉，原始目錄來自國家發展委員會檔案管理局。</p>
+</div>
+</section>
+
+<section class="band" id="gaps" style="background:var(--paper)">
+<div class="in two">
+ <div>
+  <h2>資料彼此不一致</h2>
+  <div class="scroll" style="margin-top:20px">
+  <table class="stack">
+   <thead><tr><th>項目</th><th>說法一</th><th>說法二</th></tr></thead>
+   <tbody>
+    <tr><td>開釋日期</td><td>1971.10.18（記憶庫）</td><td>羈押到 10.21，共 92 日（法務部）；國防部 1971.9.18 才同意開釋（檔案目錄）</td></tr>
+    <tr><td>主案逮捕</td><td>5.17 到 6.6（季季）</td><td>7.31（維基百科）</td></tr>
+    <tr><td>賠償與補償</td><td>2001 賠償（士林地院）</td><td>2002 補償（基金會），兩種法律，辭條分開寫</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+ <div>
+  <h2>還不知道的事</h2>
+  <ul class="dot" style="margin-top:20px">
+   <li>他念政大哪個系？和陳映和是政大同學，還是更早的同學？</li>
+   <li>游明福是誰？他的證詞在裁定裡扮演什麼角色？</li>
+   <li>出獄後的工作、家庭、是否在世，家屬聯繫狀況。</li>
+   <li>申請調閱「碩果專案」與 1971.9.18「開釋」卷，確認裁定書全文和他期滿後多關的原因。</li>
+   <li>「邱隆坤叛亂案」、「林華洲案」、「安全資料」三卷和他有沒有關係？</li>
+  </ul>
+ </div>
+</div>
+</section>
+
+<section class="band" id="work">
+<div class="in">
+ <h2>和平反小組工作的關係</h2>
+ <div class="grid3">
+  <div><h3>平反儀式</h3>他是案發時的政大學生，可能屬於教育部<a href="https://hre.pro.edu.tw/tjeedurr3" target="_blank" rel="noopener">「具教職及學生身分被害者名譽回復處理」</a>的對象。要先確認畢業與否、是否在世、家屬狀況。</div>
+  <div><h3>刊物</h3>很適合做紙上展覽：一本書、一句話、三年感化、多關 92 天，四個數字說完一個被改變的人生。</div>
+  <div><h3>走讀</h3>生教所在土城，但政大校園是他被捕前生活的地方，可以和其他政大學生受難者串在一起講。</div>
+ </div>
+</div>
+</section>
+
+<section class="band black" id="talk">
+<div class="in two">
+ <div>
+  <h2>三點心得</h2>
+  <div class="grid3" style="grid-template-columns:minmax(0,1fr)">
+   <div><b class="num" style="font-size:56px">一</b><h3>他是外圍的人</h3>不是讀書會成員，只因讀書和轉述一句話失去三年多。辭條可以呈現一場大案如何把周邊的人一起捲進去。</div>
+   <div><b class="num" style="font-size:56px">二</b><h3>感化比徒刑更不透明</h3>用裁定而不是判決，沒有公開審判，期滿還要看考核。多關的三個月是辭條很具體的一段。</div>
+   <div><b class="num" style="font-size:56px">三</b><h3>材料只剩罪名</h3>官方文書只記錄他讀了什麼、說了什麼。辭條要靠同案的人、季季的書和家屬訪談，補回他是誰。</div>
+  </div>
+ </div>
+ <div>
+  <h2>今晚想一起討論</h2>
+  <ol class="qs">
+   <li>辭條要怎麼寫一個只有罪名紀錄的人，才不會只是重寫官方語言？</li>
+   <li>另案感化的 7 人裡，有沒有其他政大學生？要不要一起追？</li>
+   <li>科系、出獄後生活要先空著，等檔案或家屬訪談再補嗎？</li>
+   <li>開釋日期採 10.18、10.21，還是兩個都寫並加註？</li>
+   <li>誰去申請調閱「碩果專案」和「開釋」卷？</li>
+   <li>要不要申請原始卷宗？</li>
+  </ol>
+  <p class="mute note" style="margin-top:18px">延伸閱讀：季季《行走的樹：追懷我與「民主台灣聯盟案」的時代》（印刻，2015 增訂版），可補回他身處的人際網絡和氣氛，值得組內借來讀。</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="entry">
+<div class="in">
+ <h2>辭條初稿</h2>
+ <p class="mono" style="margin-top:12px">依團隊〈撰稿注意事項〉與〈凡例〉撰寫．2026.12.13 初稿，待組內討論與檔案核對</p>
+ <article class="entry read" style="max-width:none">
+  <h3>陳邦助</h3>
+  <div id="ebody"></div>
+  <p style="text-indent:0;margin-top:22px">撰寫者：王家芃、賴昱汝（初稿）</p>
+  <div class="fn"><b>註釋</b><ol id="fns"></ol></div>
+ </article>
+</div>
+</section>
+
+<section class="band" id="others">
+<div class="in">
+ <h2>其他政大受難者</h2>
+ <p class="read" style="margin-top:18px">計畫會陸續寫其他政大教職員與學生受難者。下面是國家檔案目錄目前查到的筆數，部分只是同名或關鍵字相符，寫辭條前要逐卷確認。</p>
+ <div class="cards" id="ocards"></div>
+</div>
+</section>
+
+<section class="band" id="refs" style="background:var(--paper)">
+<div class="in">
+ <h2>參考資料</h2>
+ <ul class="refs" id="reflist"></ul>
+</div>
+</section>
+
+<footer class="band black">
+<div class="in">
+ <p>平反小組．陳邦助辭條工作頁　報告：王家芃、賴昱汝</p>
+ <p class="mute">本頁圖表依上列資料自製；文字與年份仍在核對中，引用前請回到原始出處確認。</p>
+</div>
+</footer>
+
+<script>
+{
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const M='https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/3274',
+ Z='https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/2672',
+ S='https://www.storm.mg/article/740020',
+ J='https://www.moj.gov.tw/media/34139/',
+ C='https://www.cna.com.tw/news/firstnews/201905300340.aspx',
+ L='https://www.6laws.net/6law/law/%E6%88%A1%E4%BA%82%E6%99%82%E6%9C%9F%E6%AA%A2%E8%82%85%E5%8C%AA%E8%AB%9C%E6%A2%9D%E4%BE%8B.htm',
+ P='https://memory.nhrm.gov.tw/TopicExploration/LocationSpace/Detail/81',
+ PN='https://memory.nhrm.gov.tw/NormalNode/Detail/157?MenuNode=12',
+ W='https://zh.wikipedia.org/wiki/%E6%B0%91%E4%B8%BB%E5%8F%B0%E7%81%A3%E8%81%AF%E7%9B%9F%E6%A1%88',
+ G='https://gazette.nat.gov.tw/egFront/detail.do?metaid=162601&log=detailLog',
+ AR='https://aa.archives.gov.tw/ELK/SearchDetailed?SystemID=',
+ F1=AR+'MDAwNTgzOTIwMw==',F2='https://aa.archives.gov.tw/',FN=AR+'MDAwMDEzNDcyNA==',FR=AR+'MDAwMDEzNDcyNw==';
+
+/* span bar */
+const d=s=>new Date(s+'T00:00:00'),day=864e5;
+const a=d('1968-07-22'),b=d('1968-11-21'),c=d('1971-07-22'),e=d('1971-10-21'),T=(e-a)/day;
+const w=(x,y)=>((y-x)/day/T*100).toFixed(2)+'%';
+document.getElementById('sp1').style.width=w(a,b);
+document.getElementById('sp2').style.width=w(b,c);
+document.getElementById('sp3').style.width=w(c,e);
+
+/* timeline */
+const tl=[
+ ['1938','出生於臺灣臺北市。',[[M,'記憶庫']]],
+ ['1960 年代','就讀國立政治大學（科系待查）。季季說他是陳映和（陳映真之弟）的同學。',[[S,'季季，風傳媒']]],
+ ['1968 年前','經張茂男介紹認識陳述孔，借閱《阿Q正傳》等書，把陳述孔說的話轉告游明福等人。',[[M,'記憶庫']]],
+ ['1968.5.17','警總開始逮捕陳映真等 36 人，到 6.6 為止，即民主台灣聯盟案；22 人後來釋放。',[[S,'風傳媒']]],
+ ['1968.7.22','陳邦助被羈押，30 歲。',[[M,'記憶庫']],1],
+ ['1968.11.8','主案在軍事法庭秘密審判。',[[S,'風傳媒']]],
+ ['1968.11.21','發交執行感化，送往臺灣省生產教育實驗所。',[[M,'記憶庫'],[P,'生教所空間頁']],1],
+ ['1968.12.31','主案定讞：陳述孔、陳映真各 10 年，陳映和 8 年，林華洲 6 年。',[[S,'風傳媒']]],
+ ['1969','警總以（58）裁字第 45 號裁定陳邦助、張茂男、王小虹等人各交付感化 3 年。',[[M,'陳邦助'],[Z,'張茂男']]],
+ ['1971.7.22','感化 3 年期滿，沒有被釋放。',[[J,'法務部名冊']],1],
+ ['1971.9.18','國防部同意生教所的報告：感訓期將滿、考核達標準，准予結訓並交警察考管。',[[F2,'國家檔案目錄']]],
+ ['1971.10.18','開釋；法務部計不法羈押到 10.21，共 92 日。',[[M,'記憶庫'],[J,'法務部名冊']],1],
+ ['2000.11','本人向補償基金會申請補償。',[[M,'記憶庫']]],
+ ['2001','士林地院 90 年度賠字第 33 號，依《戒嚴時期人民受損權利回復條例》獲賠償。',[[J,'法務部名冊']]],
+ ['2002.6','補償通過：原裁定處罰閱讀書籍、傳述言論，屬言論思想層次。',[[M,'記憶庫']]],
+ ['2019.5.30','促轉會公告撤銷感化處分；同波 2,006 人，陳映真也在內。',[[M,'記憶庫'],[C,'中央社']]],
+ ['2025.12.30','法務部公告平復期滿後羈押的 92 日。',[[J,'法務部名冊'],[F1,'國家檔案']],1]
+];
+document.getElementById('tl').innerHTML=tl.map(([t,x,s,k])=>`<li${k?' class="k"':''}><span class="d">${t}</span><div>${x} <span class="src">（${s.map(([u,n])=>A(u,n)).join('、')}）</span></div></li>`).join('');
+
+/* sentence bars */
+const bars=[['陳述孔',10],['陳映真',10],['陳映和',8],['林華洲',6],['陳邦助',3,1],['另案 6 人',3]];
+document.getElementById('bars').innerHTML=bars.map(([n,y,r])=>`<div${r?' class="r"':''}><span>${n}</span><s style="width:${y*10}%">${y} 年${y==3?' 感化':''}</s></div>`).join('');
+
+/* entry with footnotes */
+const ent=[
+ `陳邦助（1938-），男，臺灣臺北市人。1968年被捕時是國立政治大學學生，時年30歲。[1] 據作家季季回憶，他和陳映和（作家陳映真的弟弟）是同學。[2]`,
+ `1968年5月至6月間，臺灣警備總司令部（以下簡稱警總）逮捕作家陳映真等36人，指控他們組織讀書會，閱讀魯迅著作與從日本帶進來的左翼書刊，並組成「民主台灣聯盟」，預備顛覆政府，史稱「民主台灣聯盟案」。主要成員被判處6年到10年不等的徒刑。[3] 陳邦助不是讀書會成員，卻在同一年被捲入。依警總的裁定書，他經張茂男介紹認識讀書會成員陳述孔，接受陳述孔借給他的《阿Q正傳》等書籍，又把陳述孔所說「共匪軍備強大」等話轉告游明福等人。[4] 1968年7月22日，陳邦助遭羈押。[5]`,
+ `陳邦助並未被判處徒刑。警總依《戡亂時期檢肅匪諜條例》第8條第1項第2款，以「情節輕微而有感化必要」為由，用（58）裁字第45號裁定將他和張茂男、王小虹等人「各交付感化3年」。[6] 依這條規定，最高治安機關對被逮捕的人有三種處置：釋放、交付感化，或「依法審判」；交付感化就是不走審判，直接把人送去接受以上課和強制勞動進行思想改造的「感化教育」。[7] 1968年11月21日，他被送往臺灣省生產教育實驗所（位於今新北市土城區，2022年經促進轉型正義委員會審定為不義遺址）執行感化。[8]`,
+ `感化3年於1971年7月22日期滿，陳邦助卻沒有依法被釋放，直到1971年10月18日才獲開釋，前後失去人身自由共3年2個月27天。[9] 依法務部的認定，期滿後他又被羈押了92日。[10] 國家檔案目錄顯示，國防部遲至1971年9月18日才同意他結訓，交警察機關考管。[11] 出獄後的生活狀況，目前尚待查考。`,
+ `2000年11月，陳邦助本人向「財團法人戒嚴時期不當叛亂暨匪諜審判案件補償基金會」申請補償，2002年6月獲通過，理由是原裁定處罰的是閱讀書籍、傳述言論，屬於言論思想層次的問題。[12] 他也依《戒嚴時期人民受損權利回復條例》獲臺灣士林地方法院90年度賠字第33號決定賠償。[13] 2019年5月，促進轉型正義委員會公告撤銷該感化處分。[14] 2025年12月30日，法務部公告平復他在感化期滿後遭羈押92日的司法不法。[15]`
+];
+document.getElementById('ebody').innerHTML=ent.map(p=>'<p>'+p.replace(/\[(\d+)\]/g,(m,n)=>`<sup id="r${n}"><a href="#n${n}">${n}</a></sup>`)+'</p>').join('');
+const fn=[
+ `「陳邦助」，國家人權記憶庫人物資料，網址：${A(M,M)}（引用日期：2026/12/13）。科系待查。`,
+ `季季，〈什麼樣的思想才正確？記「民主台灣聯盟案」五十周年〉，《風傳媒》，2018年12月24日。原文：「陳映和同學王玉江、陳金吉、賴恆憲、張茂男、陳邦助、吉樹甫及王小虹（女），則以另案感化三年。」是否同在政大就讀，待查。`,
+ `季季，〈什麼樣的思想才正確？〉；「民主台灣聯盟案」，維基百科。逮捕日期，季季記為1968年5月17日至6月6日，維基百科記為7月31日，待以檔案核對。`,
+ `「陳邦助」，國家人權記憶庫人物資料。`,
+ `同上。`,
+ `同上；「張茂男」，國家人權記憶庫人物資料。`,
+ `《戡亂時期檢肅匪諜條例》第8條第1項：「前條最高治安機關對於被逮捕人得為左列處置：一、罪嫌不足者，予以釋放。二、情節輕微而有感化必要者，交付感化。三、罪證顯著者，依法審判。」感化教育內容見「臺灣省生產教育實驗所」，國家人權記憶庫。`,
+ `「陳邦助」，國家人權記憶庫人物資料；「原臺灣省生產教育實驗所（土城清水）」，國家人權記憶庫空間資料。`,
+ `「陳邦助」，國家人權記憶庫人物資料，記載「交付感化3年及限制人身自由共計3年2月27日」。`,
+ `「平復威權統治時期司法不法及行政不法案件名冊（一）」，序號168，記載「自60年7月22日起至60年10月21日於感化教育執行完畢前，受羈押限制人身自由，共計92日(原決定書誤計為90日)」。開釋日期與國家人權記憶庫所記10月18日不同，待以原始檔案核對。`,
+ `「開釋」，《國防部》，國家發展委員會檔案管理局藏，檔號：A305000000C/0060/1537.3/186。依檔案目錄摘要，待調閱全文確認。`,
+ `「陳邦助」，國家人權記憶庫人物資料。`,
+ `「平復威權統治時期司法不法及行政不法案件名冊（一）」，序號168。`,
+  `「陳邦助」，國家人權記憶庫人物資料；「促進轉型正義委員會撤銷有罪判決公告」，《促進轉型正義委員會》，國家發展委員會檔案管理局藏，檔號：AA65000000A/0107/600/001/0004/005。公告日期為2019年5月30日。`,
+ `「公告平復翁水上等432人於威權統治時期所受司法不法及行政不法」，《行政院公報》，第31卷第246期（外交國防法務篇）。「平復威權統治時期司法不法及行政不法公告」，《法務部》，國家發展委員會檔案管理局藏，檔號：AA11000000F/0112/600/001/0012/001，公告日期為2025年12月30日。`
+];
+document.getElementById('fns').innerHTML=fn.map((t,i)=>`<li id="n${i+1}">${t} <a href="#r${i+1}" aria-label="回到內文">↩</a></li>`).join('');
+
+/* references */
+const refs=[
+ [M,'「陳邦助」，國家人權記憶庫人物資料'],
+ [Z,'「張茂男」，國家人權記憶庫人物資料'],
+ [P,'「原臺灣省生產教育實驗所（土城清水）」，國家人權記憶庫空間資料'],
+ [PN,'「臺灣省生產教育實驗所」，國家人權記憶庫'],
+ [J,'法務部〈平復威權統治時期司法不法及行政不法案件名冊（一）〉序號 168'],
+ [G,'《行政院公報》第 31 卷第 246 期，公告平復翁水上等 432 人'],
+ [F1,'國家檔案：促進轉型正義委員會撤銷有罪判決公告（全文影像）'],
+ [FN,'國家檔案：叛亂犯及感化犯人名冊（全文影像）'],
+ [FR,'國家檔案：仁愛教育實驗所新生個案資料（全文影像）'],
+ [L,'《戡亂時期檢肅匪諜條例》全文（1950.6.13 公布，1991.5.16 廢止）'],
+ [S,'季季〈什麼樣的思想才正確？記「民主台灣聯盟案」五十周年〉，風傳媒，2018.12.24'],
+ ['https://www.mirrormedia.mg/story/amp/20170213pol001','鏡週刊，2017.2.13（季季與民主台灣聯盟案）'],
+ ['https://www.mirrormedia.mg/story/amp/20170217web001','鏡週刊〈陳映真的深情書信 only for 裴深言之一〉，2017.2.18'],
+ [W,'「民主台灣聯盟案」，維基百科'],
+ [C,'中央社〈美麗島案判決遭撤銷 陳菊：在我心中我自始無罪〉，2019.5.30'],
+ ['https://hre.pro.edu.tw/tjeedurr3','教育部「具教職及學生身分被害者名譽回復處理」專區']
+];
+const ft=[
+ ['1967–1976','碩果專案','國家安全局','民主台灣聯盟案的偵查總卷：判決書、組織關係圖、偵訊日誌','A803000000A/0057/C061003/1'],
+ ['1971.9.18','開釋','國防部','生教所報感訓期將滿、考核達標準，國防部准予結訓，交警察考管','A305000000C/0060/1537.3/186'],
+ ['1974.7','叛亂犯及感化犯人名冊','國防部後備司令部','1974 年 6 月底前各監所、生教所、仁教所已釋放者名冊','A305440000C/0063/1537.07/1',FN],
+ ['1991.1.14','仁愛教育實驗所新生個案資料','國防部後備司令部','仁教所（生教所後身）列管的新生個案資料移交','A305440000C/0080/1525.3/1',FR],
+ ['2019.5.30','促轉會撤銷有罪判決公告','促進轉型正義委員會','徐維琛等 2,006 人，名冊（一）序號 984 到 1216','AA65000000A/0107/600/001/0004/005',F1],
+ ['2025.12.30','平復司法不法及行政不法公告','法務部','翁水上等人，包括他多關的 92 日','AA11000000F/0112/600/001/0012/001'],
+ ['1968.11–12','邱隆坤叛亂案','國防部軍法局','陸軍下士文書因案經警總裁定後抗告被駁回；關係待查','B3750347701/0057/1571/055'],
+ ['1978–1987','林華洲案','法務部調查局','調查局對一名臺中縣民的追蹤；是否為主案的林華洲待查','AA11010000F/0067/301/08808'],
+ ['1956–1977','安全資料','國防部','國防部各單位案件與安全調查總卷；關係待查','A305000000C/0058/1353/3040']
+];
+document.getElementById('ftab').innerHTML=ft.map(([t,n,o,x,id,u])=>`<tr><td>${t}</td><td>${u?A(u,n+'（全文影像）'):n}<br><span class="mono">${id}</span></td><td>${o}</td><td>${x}</td></tr>`).join('');
+const steps=[['2026.8–11','培力：讀書會與講師培力'],['2026.11–12','整理受難者資料、聯繫家屬；辭條與刊物初稿',1],['2027.1','邀約真人圖書館講師、確認走讀路線；刊物二校'],['2027.2–3','平反儀式流程；刊物三校、送印'],['2027.4','真人圖書館、走讀、刊物第一、二期'],['2027.5','平反儀式、第二場走讀、刊物第三期']];
+document.getElementById('steps').innerHTML=steps.map(([t,x,k])=>`<div${k?' class="now"':''}><b>${t}</b>${x}</div>`).join('');
+const oth=[['吳盛木','政大副教授',11,'叛亂案、減刑、受刑人資料袋、政大教師任免案'],['湯承業','政大教職員',11,'牟紹恆、牟奇玉等叛亂案，政大獎懲案'],['呂春沂','政大教職員',8,'梁紹和、郭振仁、呂春沂等叛亂案'],['李漢元','政大學生',14,'顧浩大等案，判刑 3 年 6 個月，1967 年刑滿開釋'],['吳秋光','政大學生（僑生）',7,'僑務委員會留臺升學資料、感化犯結訓案']];
+document.getElementById('ocards').innerHTML=oth.map(([n,r,c,x])=>`<div><b class="num">${c}</b><h3>${n}</h3><p class="note" style="margin:0 0 6px">${r}．檔案目錄筆數</p>${x}</div>`).join('')+`<div><b class="num">+</b><h3>更多</h3>許席圖、郎裕憲、陳百齡、白雅燦、陳文雄、廖偉程等人，見計畫書的刊物名單。</div>`;
+document.getElementById('reflist').innerHTML=refs.map(([u,t])=>`<li>${A(u,t)}</li>`).join('')+'<li>季季《行走的樹：追懷我與「民主台灣聯盟案」的時代》，印刻，2015 增訂版</li>';
+}
+</script>
+</body>
+</html>
