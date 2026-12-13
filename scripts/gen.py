@@ -7,7 +7,7 @@ def page(file,key,title,search,body,pre=""):
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
 <meta name="description" content="「政」在轉型中：政大校園及在地白色恐怖推廣計劃。介紹政大教職員、學生與木柵在地的白色恐怖受難前輩，以及走讀、真人圖書館與相關資料。">

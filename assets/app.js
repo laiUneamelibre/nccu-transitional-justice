@@ -51,7 +51,8 @@ if(page==='people')get('data/victims.json').then(d=>{
  const groups=d.groups.filter(g=>V.some(v=>v.group===g));
  side.innerHTML=`<label class="search"><span class="sr">搜尋前輩</span><input id="q" type="search" placeholder="搜尋姓名、案件" autocomplete="off"></label><ul><li><a class="all" href="#" data-s="">全部前輩 <small>${V.length}</small></a></li></ul>`+groups.map(g=>`<h3><span>${esc(g)}</span><span>${esc(EN[g]||'')}</span></h3><ul>${V.filter(v=>v.group===g).map(v=>`<li><a href="#${esc(v.slug)}" data-s="${esc(v.slug)}" data-k="${esc(v.name+v.tag+v.lead)}">${esc(v.name)} <small>${esc(v.life||'')}</small></a></li>`).join('')}</ul>`).join('');
  side.querySelector('#q').addEventListener('input',e=>{const q=e.target.value.trim();side.querySelectorAll('a[data-k]').forEach(a=>a.parentElement.hidden=q&&!a.dataset.k.includes(q))});
- btn.addEventListener('click',()=>{const o=side.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+ const setOpen=o=>{side.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('b').textContent=o?'收起 ▴':'選單 ▾';document.body.classList.toggle('lock',o)};
+ btn.addEventListener('click',()=>setOpen(!side.classList.contains('open')));
  const overview=()=>groups.map(g=>{const L=V.filter(v=>v.group===g);return `<section class="group rv"><div class="ghead ${COL[g]}"><span class="en">${esc(EN[g]||g)}</span><span class="zh">${esc(g)}</span><span class="n">${L.length} 位</span></div><div class="cards">${L.map(v=>`<a class="card" href="#${esc(v.slug)}"><b>${esc(v.name)}</b><span>${esc(v.tag)}</span><span>${esc(v.life||'')}</span><span class="st">${ST(v.status)}</span></a>`).join('')}</div></section>`}).join('');
  const entry=v=>{const i=V.indexOf(v),p=V[(i-1+V.length)%V.length],n=V[(i+1)%V.length],pg=safeUrl(v.page);
   return `<article><header class="ehead"><div class="nm"><h2>${esc(v.name)}</h2><div class="meta"><span>${esc(v.life||'')}</span><span>${esc(v.tag)}</span>${ST(v.status)}</div></div><div class="grp"><span class="en">${esc(EN[v.group]||'')}</span><span>${esc(v.group)}</span></div></header>
@@ -67,7 +68,7 @@ if(page==='people')get('data/victims.json').then(d=>{
   document.title=(v?v.name+'｜前輩資訊':'前輩資訊')+'｜「政」在轉型中';
   side.querySelectorAll('a[data-s]').forEach(a=>a.setAttribute('aria-current',a.dataset.s===(v?v.slug:'')));
   btn.querySelector('span').textContent=v?v.name:'全部前輩';
-  side.classList.remove('open');btn.setAttribute('aria-expanded','false');
+  setOpen(false);
   if(v)scrollTo({top:0});reveal()};
  addEventListener('hashchange',route);route();
 }).catch(fail);
