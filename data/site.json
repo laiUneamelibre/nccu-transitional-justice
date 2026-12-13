@@ -66,5 +66,20 @@
     ],
     "people_show_status": true,
     "about_route_open": false
+  },
+  "texts": {
+    "file_no": "檔號 NCCU–TJ",
+    "period_label": "2026.8 — 2027.5",
+    "home_title": "「政」在轉型中",
+    "home_sub": "政大校園及在地\n白色恐怖推廣計劃",
+    "home_en": "In Transition — NCCU Campus & Local White Terror Memory Project",
+    "about_title": "關於計劃",
+    "about_en": "01 ／ About",
+    "people_title": "前輩資訊",
+    "people_en": "02 ／ People",
+    "resources_title": "相關資料",
+    "resources_en": "03 ／ Archive",
+    "footer_1": "「政」在轉型中．政大校園及在地白色恐怖推廣計劃．國立政治大學台灣史研究所",
+    "footer_2": "內容為工作初稿，持續核對中"
   }
 }

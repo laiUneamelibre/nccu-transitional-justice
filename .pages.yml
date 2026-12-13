@@ -176,6 +176,49 @@ content:
           - name: text
             label: 說明
             type: text
+      - name: texts
+        label: 標題與頁尾文字
+        type: object
+        fields:
+          - name: file_no
+            label: 首頁左上檔號
+            type: string
+          - name: period_label
+            label: 首頁右上期程
+            type: string
+          - name: home_title
+            label: 首頁直排標題
+            type: string
+          - name: home_sub
+            label: 首頁副標（換行就分行）
+            type: text
+          - name: home_en
+            label: 首頁英文小字
+            type: string
+          - name: about_title
+            label: 關於計劃頁標題
+            type: string
+          - name: about_en
+            label: 關於計劃頁英文小字
+            type: string
+          - name: people_title
+            label: 前輩資訊頁標題
+            type: string
+          - name: people_en
+            label: 前輩資訊頁英文小字
+            type: string
+          - name: resources_title
+            label: 相關資料頁標題
+            type: string
+          - name: resources_en
+            label: 相關資料頁英文小字
+            type: string
+          - name: footer_1
+            label: 頁尾第一行
+            type: string
+          - name: footer_2
+            label: 頁尾第二行
+            type: string
       - name: layout
         label: 版面配置
         type: object

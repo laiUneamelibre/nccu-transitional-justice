@@ -19,7 +19,7 @@ def page(file,key,title,search,body,pre=""):
 <body data-page="{key}">
 <header class="top"><a class="brand" href="{pre}index.html">「政」在轉型中</a><nav aria-label="主選單">{nav}</nav></header>
 {body}
-<footer><span>「政」在轉型中．政大校園及在地白色恐怖推廣計劃．國立政治大學台灣史研究所</span><span>內容為工作初稿，持續核對中</span></footer>
+<footer><span data-t="footer_1">「政」在轉型中．政大校園及在地白色恐怖推廣計劃．國立政治大學台灣史研究所</span><span data-t="footer_2">內容為工作初稿，持續核對中</span></footer>
 <script src="{pre}assets/app.js"></script>
 </body>
 </html>
@@ -29,12 +29,12 @@ def page(file,key,title,search,body,pre=""):
 S="「政」在轉型中是政大校園及在地白色恐怖推廣計劃的網站。以檔案卷宗般的黑白灰銀版面與直排標題，介紹政大教職員、學生與木柵在地的受難前輩，每位前輩一頁辭條，另有計畫介紹、走讀與真人圖書館活動和相關資料。"
 
 page("index.html","home","「政」在轉型中｜政大校園及在地白色恐怖推廣計劃",S,'''<main class="home">
-<div class="h-file mono"><span>檔號 NCCU–TJ</span><span>2026.8 — 2027.5</span></div>
-<h1 class="h-v" aria-label="「政」在轉型中"><span style="--i:0">「</span><span style="--i:1">政</span><span style="--i:2">」</span><span style="--i:3">在</span><span style="--i:4">轉</span><span style="--i:5">型</span><span style="--i:6">中</span></h1>
+<div class="h-file mono"><span data-t="file_no">檔號 NCCU–TJ</span><span data-t="period_label">2026.8 — 2027.5</span></div>
+<h1 class="h-v" data-t="home_title" aria-label="「政」在轉型中"><span style="--i:0">「</span><span style="--i:1">政</span><span style="--i:2">」</span><span style="--i:3">在</span><span style="--i:4">轉</span><span style="--i:5">型</span><span style="--i:6">中</span></h1>
 <div class="h-body">
-<p class="h-sub">政大校園及在地<br>白色恐怖推廣計劃</p>
+<p class="h-sub" data-t="home_sub">政大校園及在地<br>白色恐怖推廣計劃</p>
 <p class="h-line">回到政大與木柵，認識在威權時代失去自由的師生與鄰人。</p>
-<p class="mono h-en">In Transition — NCCU Campus &amp; Local White Terror Memory Project</p>
+<p class="mono h-en" data-t="home_en">In Transition — NCCU Campus &amp; Local White Terror Memory Project</p>
 <ol class="h-idx">
 <li><a href="about.html"><i>壹</i><b>關於計劃</b><span class="mono">About</span><em aria-hidden="true">→</em></a></li>
 <li><a href="people.html"><i>貳</i><b>前輩資訊</b><span class="mono">People</span><em aria-hidden="true">→</em></a></li>
@@ -43,18 +43,18 @@ page("index.html","home","「政」在轉型中｜政大校園及在地白色恐
 </div>
 </main>''')
 
-page("about.html","about","關於計劃｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono">01 ／ About</span><h1>關於計劃</h1></header>
+page("about.html","about","關於計劃｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono" data-t="about_en">01 ／ About</span><h1 data-t="about_title">關於計劃</h1></header>
 <main class="wrap about">
 <div id="intro"></div>
 <section class="esec"><h3>計畫內容<small>What we do</small></h3><ol class="plan" id="plan"></ol></section>
 <p class="note" id="notice"></p>
 </main>''')
 
-page("people.html","people","前輩資訊｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono">02 ／ People</span><h1>前輩資訊</h1></header>
+page("people.html","people","前輩資訊｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono" data-t="people_en">02 ／ People</span><h1 data-t="people_title">前輩資訊</h1></header>
 <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="side"><span>全部前輩</span><b>選單 ▾</b></button>
 <div class="vlay"><aside class="side" id="side" aria-label="前輩名單"></aside><main class="wrap main" id="main"><p>讀取中…</p></main></div>''')
 
-page("resources.html","resources","相關資料｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono">03 ／ Archive</span><h1>相關資料</h1></header>
+page("resources.html","resources","相關資料｜「政」在轉型中",S,'''<header class="pagehead"><span class="mono" data-t="resources_en">03 ／ Archive</span><h1 data-t="resources_title">相關資料</h1></header>
 <main class="wrap">
 <section class="esec" style="margin-top:0"><h3>Databases<small>查詢資料庫</small></h3>
 <div class="dbs">

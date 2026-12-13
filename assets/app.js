@@ -5,7 +5,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https?:\/\//i.test(u||'')||/^[\w\-./]+\.html(#[\w-]*)?$/.test(u||'')?u:'';
 const md=t=>esc(t).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,a,h)=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).replace(/\n/g,'<br>')+'</p>').join('');
 const link=(s)=>{const u=safeUrl(s.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)};
-const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+/* preview mode: the admin page puts unsaved edits in this browser's localStorage */
+const PV=/[?&]preview=1\b/.test(location.search);
+let PVD=null;try{if(PV)PVD=JSON.parse(localStorage.getItem('tjPreview')||'null')}catch(e){}
+if(PV){addEventListener('storage',e=>{if(e.key==='tjPreview')location.reload()});document.documentElement.classList.add('preview')}
+const get=f=>{const k=f.replace(/^data\//,'').replace(/\.json$/,'');if(PVD&&PVD[k]&&typeof PVD[k]==='object')return Promise.resolve(JSON.parse(JSON.stringify(PVD[k])));return fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})};
 const EN={'教職員':'Faculty','學生':'Students','畢業後遭關押':'Alumni','黑名單':'Blacklisted','木柵相關':'Muzha'};
 const COL={'教職員':'g1','學生':'g2','畢業後遭關押':'g3','黑名單':'g4','木柵相關':'g5'};
 const ST=s=>`<span class="badge${s==='待查'?' warn':''}">${esc(s||'初稿')}</span>`;
@@ -24,6 +28,12 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 const page=document.body.dataset.page;
+
+/* editable texts: data/site.json › texts */
+get('data/site.json').then(s=>{const T=s.texts||{};document.querySelectorAll('[data-t]').forEach(el=>{const v=T[el.dataset.t];if(typeof v!=='string'||!v.trim())return;
+ if(el.classList.contains('h-v')){el.setAttribute('aria-label',v);el.innerHTML=[...v].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('')}
+ else if(el.dataset.t==='home_sub')el.innerHTML=esc(v).replace(/\n/g,'<br>');
+ else el.textContent=v})}).catch(()=>{});
 
 /* HOME: layout from data/site.json */
 if(page==='home')get('data/site.json').then(s=>{const L=s.layout||{};const N=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾'];
